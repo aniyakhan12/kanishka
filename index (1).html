@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--w:#801D3A;--r:#C77B91;--p:#F5DCE5;--c:#FFF9F4;--g:#E8D4C0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 19px/1.6 'Cormorant Garamond',Georgia,serif;color:var(--w);text-align:center;overflow-x:hidden;
+background:radial-gradient(var(--g) 1px,transparent 1.5px) 0 0/18px 18px,linear-gradient(var(--c),var(--p),var(--c),var(--p),var(--c))}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 18px;position:relative;gap:18px}
+h1,h2,.script{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.25}
+h1{font-size:clamp(40px,10vw,76px)}h2{font-size:clamp(36px,8vw,58px)}h3{font-size:23px}
+button{font:700 18px 'Cormorant Garamond',serif;background:var(--w);color:var(--c);border:2px solid var(--g);border-radius:40px;padding:12px 26px;cursor:pointer;box-shadow:0 8px 20px #801d3a33;transition:.25s}
+button:hover{transform:translateY(-3px)}button:focus-visible,[tabindex]:focus-visible{outline:3px dashed var(--w)}
+.hide{display:none!important}.pop{animation:pop .8s both}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.9)}}
+@keyframes float{50%{translate:0 -12px}}
+.card{background:var(--c);border:1px solid var(--g);border-radius:18px;padding:22px;box-shadow:0 12px 30px #801d3a22;width:min(100%,520px)}
+.bow{width:170px;height:100px;fill:var(--w);filter:drop-shadow(0 8px 8px #801d3a44);animation:float 3s infinite;flex:none}
+.fx{position:fixed;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.3}}
+/* envelope */
+#env{width:min(88vw,360px);height:230px;background:var(--c);border:2px solid var(--g);border-radius:12px;position:relative;cursor:pointer;animation:float 4s infinite;perspective:800px;box-shadow:0 18px 40px #801d3a33;margin-top:30px}
+#flap{position:absolute;inset:0 0 auto;height:130px;background:var(--g);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:1s;z-index:3}
+#env.open #flap{transform:rotateX(180deg);z-index:1}
+#peek{position:absolute;inset:20px 25px;background:#fff;border:1px solid var(--g);transition:1s .8s;z-index:2}
+#env.open #peek{transform:translateY(-130px)}
+#front{position:absolute;inset:0;background:var(--p);clip-path:polygon(0 25%,50% 70%,100% 25%,100% 100%,0 100%);z-index:2}
+#env p{position:absolute;bottom:10px;width:100%;z-index:4;font:26px 'Great Vibes',cursive;padding:0 8px}
+#ribbon{position:absolute;left:14px;top:0;bottom:0;width:14px;background:var(--w);z-index:4}
+#seal{position:absolute;left:calc(50% - 29px);top:100px;width:58px;height:58px;border-radius:50%;background:var(--w);color:var(--p);font-size:30px;line-height:58px;z-index:5;transition:.4s}
+#env.open #seal{opacity:0}
+#letter{white-space:pre-wrap;text-align:left;width:min(100%,620px);background:repeating-linear-gradient(var(--c) 0 31px,var(--g) 32px);line-height:32px;transform-origin:top;animation:unfold 1.4s both;overflow-wrap:anywhere}
+@keyframes unfold{from{transform:perspective(900px) rotateX(-90deg);opacity:0}}
+/* packet */
+#pack{width:240px;height:330px;position:relative;cursor:pointer;animation:wob 4s infinite;background:linear-gradient(110deg,#d9361e,#f7a21b 45%,#c9251b);border-radius:8px;border-block:14px dashed var(--g);color:#fff;padding:10px;box-shadow:0 20px 35px #801d3a55}
+@keyframes wob{50%{transform:translateY(-14px) rotate(4deg)}0%,100%{transform:rotate(-4deg)}}
+#pack img{width:160px;height:175px;object-fit:cover;object-position:60% 25%;border-radius:50%;border:5px solid var(--c)}
+#pack b{display:block;font-size:28px;line-height:1.1;text-shadow:2px 2px var(--w)}
+#pack.open{animation:shake .5s;border-top-color:transparent}
+@keyframes shake{25%{rotate:-10deg}75%{rotate:10deg}}
+/* gift */
+#gift{width:220px;height:170px;background:var(--p);border:3px solid var(--r);border-radius:8px;position:relative;margin-top:100px}
+#lid{position:absolute;left:-15px;right:-15px;top:-38px;height:42px;background:var(--p);border:3px solid var(--r);border-radius:8px;transition:1s .7s}
+#gift:before,#lid:before{content:"";position:absolute;left:calc(50% - 15px);width:30px;top:0;bottom:0;background:var(--w)}
+#gift .bow{position:absolute;left:25px;top:-88px;transition:.6s}
+#lid .bow{top:-72px;left:37px}
+#gift.open .bow{transform:scale(1.6);opacity:0}
+#gift.open #lid{transform:translate(90px,-130px) rotate(35deg);opacity:0}
+.cert{border:8px double var(--w);outline:3px solid var(--r);outline-offset:5px;border-radius:4px;background:var(--c)}
+/* food, timeline */
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.food{width:260px;transform:rotate(-2deg);border-radius:4px}.food:nth-child(2){transform:rotate(2deg)}
+.food .pic{font-size:80px;background:var(--p);border-radius:4px;padding:10px;margin-bottom:10px}
+.food svg{width:100%;height:140px;background:var(--p)}
+#line{width:min(100%,560px);border-left:3px solid var(--r);padding-left:24px;text-align:left}
+#line .card{position:relative;margin:24px 0;opacity:0;transform:translateX(40px);transition:.8s}
+#line .card.in{opacity:1;transform:none}
+#line .card:before{content:"🎀";position:absolute;left:-39px}
+/* cake */
+.cake{width:min(90vw,300px);margin-top:20px}
+#candles{display:flex;justify-content:center;gap:28px}
+.candle{width:14px;height:60px;border:0;border-radius:3px;padding:0;box-shadow:none;position:relative;background:repeating-linear-gradient(45deg,var(--w) 0 6px,var(--c) 6px 12px)}
+.candle:after{content:"";position:absolute;width:18px;height:28px;left:-2px;top:-30px;border-radius:50% 50% 45% 45%;background:#ffb52e;box-shadow:0 0 22px 8px #ffd56b;animation:float .6s infinite}
+.candle.out:after{display:none}
+.tier{margin:auto;height:80px;background:var(--r);border-radius:14px 14px 4px 4px;border-top:22px solid var(--p);border-bottom:8px dotted #fff;font-size:28px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0"><symbol id="bow" viewBox="0 0 170 100"><path d="M82 40C50 0 5 5 8 40s45 30 74 6zM88 40c32-40 77-35 74 0s-45 30-74 6zM78 48L45 98l20-6 10 8 14-50zM92 48l33 50-20-6-10 8-14-50z"/><rect x="72" y="30" width="26" height="28" rx="9"/></symbol></svg>
+
+<section id="home"><h2>Bittu da Birthday 🎀🌷🫶...</h2>
+<svg class="bow"><use href="#bow"/></svg>
+<h1 class="pop" style="animation-delay:1.2s">Happy Birthday, My Favourite Human! 🎀</h1>
+<button id="start">Open Your Little Surprise 💗</button></section>
+
+<main id="main" class="hide">
+<section id="s-letter"><h2>A Letter From My Heart</h2>
+<div id="env" tabindex="0" role="button"><div id="flap"></div><div id="peek"></div><div id="front"></div><div id="ribbon"></div><div id="seal">♥</div><p>A Little Letter For My Favourite Human</p></div>
+<button id="openL">Open My Letter 💌</button><div id="letter" class="card hide" title="Tap to show all"></div></section>
+
+<section><h2>Our Little ₹5 Packet, Our Priceless Friendship 🌶️</h2>
+<p class="card">Remember our school days when we used to share that same little packet of Punjabi Tadka? Who would've thought that such a tiny packet would hold such a huge part of our friendship?</p>
+<div id="pack" tabindex="0" role="button"><b>Punjabi Tadka</b><img src="{{PHOTO}}" alt="My best friend"><b>₹5 · Bestie Edition</b></div><small>Tap the packet</small>
+<div id="pmsg" class="hide pop"><p class="card">Who knew a tiny ₹5 packet would become one of the biggest memories of our friendship? No matter how old we get, you'll always be my Punjabi Tadka! 🎀❤️</p><h2>FRIENDSHIP VALUE: PRICELESS.</h2></div></section>
+
+<section><h2>How Well Do You Know Us?</h2><div class="card" id="quiz"></div></section>
+
+<section><h2>A Little Something For You 🎁</h2>
+<div id="gift"><div id="lid"><svg class="bow"><use href="#bow"/></svg></div></div>
+<button id="unwrap">Unwrap Your Surprise</button>
+<div id="cert" class="card cert hide pop"><svg class="bow"><use href="#bow"/></svg><h3>OFFICIAL CERTIFICATE OF LIFETIME FRIENDSHIP</h3><p>This certificate is proudly awarded to:</p><h1>KANISHKA🌻</h1><p>For successfully earning the permanent position of:</p>
+<p>🎀 My favourite human.<br>🎀 My personal food chef.<br>🎀 My wardrobe partner.<br>🎀 My secret keeper.<br>🎀 My Punjabi Tadka forever.</p><hr>
+<p>Validity: Lifetime.<br>Transferable: Absolutely not.<br>Refunds: No refunds.<br>Friendship value: PRICELESS.</p><h1>💗</h1></div></section>
+
+<section><h2>My Personal Chef & Permanent Food Reviewer</h2>
+<p class="card">I don't think you realise how much your little gestures mean to me. Whether it's momos, chowmein or even samosa, you always make sure I get to taste whatever you cook.</p>
+<div class="row">
+<div class="card food"><div class="pic">🥟🥟</div><h3>My Personal Momo Chef</h3><p>Your momos deserve a special place in my heart. Thank you for making them for me every single time! 🥹</p></div>
+<div class="card food"><div class="pic">🍜</div><h3>The Chowmein Specialist</h3><p>Another one of your experiments that turned into something I absolutely loved. Your permanent food reviewer approves! 😂</p></div>
+<div class="card food"><svg viewBox="0 0 200 140" role="img" aria-label="Samosas"><ellipse cx="100" cy="115" rx="90" ry="18" fill="#fff"/><g fill="#d99a3d" stroke="#a86b1e" stroke-width="5" stroke-linejoin="round"><path d="M20 112L65 35l45 77z"/><path d="M85 118l45-83 50 83z"/></g></svg><h3>The Samosa Incident</h3><p>Let's be honest, I genuinely don't like eating samosas. But because YOU cooked them for me, I actually enjoyed eating them. That's how special your cooking is! ❤️</p></div></div>
+<div class="card"><h3>Official Food Reviewer Rating</h3><p>Tap each dish to rate it</p><div class="row" id="rates"><button data-r="Momos: 10/10">Rate Momos</button><button data-r="Chowmein: 10/10">Rate Chowmein</button><button data-r="Samosa: 10/10 (because you made it!)">Rate Samosa</button></div></div>
+<h3 id="award" class="card cert hide pop">🏆 CERTIFIED WORLD'S FAVOURITE PERSONAL CHEF</h3></section>
+
+<section><h2>A Little Timeline of Us</h2><div id="line"></div></section>
+
+<section><h2>Make a Wish, Birthday Girl! 🎂</h2><p>Tap each candle to blow it out</p>
+<div class="cake"><div id="candles"></div><div class="tier" style="width:65%">🎀 🎀</div><div class="tier" style="width:100%">🎀 🎀 🎀</div></div>
+<div id="wish" class="hide pop"><p class="card">I genuinely wish that you crack the exam you've been waiting for, get the job you've been dreaming of, achieve every little thing your heart desires and never stop smiling.</p><br><p class="card">May life give you all the happiness, success, love and beautiful moments you deserve. And please stay with me forever! ❤️</p></div></section>
+
+<section id="end"><svg class="bow"><use href="#bow"/></svg><h1>Out of all the people I could have met, I'm glad I met YOU.</h1>
+<p class="card">Thank you for being my comfort person, my personal chef, my food reviewer's favourite chef, my wardrobe partner, my secret keeper and, above everything, MY HUMAN.</p>
+<h2>I love you more than a little packet of Punjabi Tadka could ever explain. 😭❤️</h2><h3>Happiest Birthday once again, my favourite human! 🎀</h3></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),show=e=>e.classList.remove('hide');
+function fx(n,set=['💗','✨','🎀','🌸']){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='fx';e.textContent=set[i%set.length];e.style.cssText=`left:${Math.random()*95}vw;top:-40px;font-size:${12+Math.random()*18}px;animation-duration:${3+Math.random()*4}s;animation-delay:${Math.random()}s`;e.onanimationend=()=>e.remove();document.body.append(e)}}
+setInterval(()=>fx(1,[['💗','✨','🌸'][Math.random()*3|0]]),700);
+const confetti=()=>fx(70,['🎊','💗','✨','🎀','🎉']);
+$('#start').onclick=()=>{show($('#main'));$('#s-letter').scrollIntoView({behavior:'smooth'});fx(25)};
+
+let opened=false,full=false;
+function openLetter(){if(opened)return;opened=true;$('#env').classList.add('open');$('#openL').classList.add('hide');
+setTimeout(()=>{const box=$('#letter'),t=Array.from(__LETTER__);let i=0;show(box);fx(20);box.onclick=()=>full=true;
+(function type(){i=full?t.length:i+2;box.textContent=t.slice(0,i).join('');if(i<t.length)setTimeout(type,30)})()},1800)}
+$('#env').onclick=$('#openL').onclick=openLetter;
+
+function openPack(){$('#pack').classList.add('open');show($('#pmsg'));fx(50,['🌶️','🟠','🥨','🎊','✨'])}
+$('#pack').onclick=openPack;
+document.querySelectorAll('[role=button]').forEach(e=>e.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();e.click()}});
+
+const Q=[["What was the reason we first got to know each other?",["I slapped her.","We met in school during recess.","The fight with my brother.","She lives nearby, so I met her."],2],
+["What did we used to share during our school days?",["Samosa","Patties","Burger","Punjabi Tadka"],3],
+["Who is my permanent food reviewer?",["My brother","My dog","Kanishka","Myself"],2],
+["What do I steal from your wardrobe?",["Snacks","Hair bands","Scrunchies","Clothes"],3]];
+let n=0,score=0;const quiz=$('#quiz');
+function ask(){const[q,o,a]=Q[n];quiz.innerHTML=`<p>Question ${n+1} of 4 · Score ${score}</p><progress max="4" value="${n+1}" style="width:100%;accent-color:#801D3A"></progress><h3>${q}</h3>`+o.map((x,i)=>`<button class="opt" style="display:block;width:100%;margin:10px 0">${'ABCD'[i]}. ${x}</button>`).join('')+'<p id="fb" aria-live="polite"></p>';
+const B=quiz.querySelectorAll('.opt');B.forEach((b,i)=>b.onclick=()=>{B.forEach(x=>x.disabled=true);B[a].style.background='#3f7a52';
+if(i==a){score++;fx(20);$('#fb').textContent='Yayy! Correct! 🥳💗'}else{b.style.background='#999';$('#fb').textContent='Arre madam?! Friendship revision class needed 😂'}
+quiz.querySelector('p').textContent=`Question ${n+1} of 4 · Score ${score}`;
+const nx=document.createElement('button');nx.textContent=n<3?'Next':'See my score';nx.onclick=()=>{++n<4?ask():result()};quiz.append(nx)})}
+function result(){quiz.innerHTML=`<h1>${score} / 4</h1><h3>Well, madam! You should know your own friendship by now! 😂❤️</h3><p>Don't worry, you're still my favourite human. No marks can measure our friendship!</p><button id="again">Replay Quiz</button>`;confetti();$('#again').onclick=()=>{n=score=0;ask()}}
+ask();
+
+$('#unwrap').onclick=e=>{e.target.classList.add('hide');$('#gift').classList.add('open');setTimeout(()=>{confetti();show($('#cert'));$('#cert').scrollIntoView({behavior:'smooth'})},1700)};
+
+let rated=0;document.querySelectorAll('#rates button').forEach(b=>b.onclick=()=>{b.textContent='⭐ '+b.dataset.r;b.disabled=true;if(++rated==3){show($('#award'));confetti()}});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.3});
+[["The Pen Ink Incident","Our entire friendship started because you fought with my brother over pen ink. Who knew that one silly fight would introduce me to one of the most important people in my life?"],
+["The Punjabi Tadka Era","Sharing that same little ₹5 packet during our school days. The smallest things really do become the biggest memories."],
+["The Wardrobe-Stealing Era","Your clothes, my clothes, your things, my things. At this point, what's yours is mine and what's mine is probably yours too!"],
+["The Personal Chef Era","From momos to chowmein and all your cooking experiments, I somehow became your permanent food reviewer."],
+["The Forever Era","From a random fight over pen ink to becoming best friends. I'm genuinely so glad that life introduced me to YOU. And this is just the beginning of our memories."]]
+.forEach(([h,t])=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<h3>${h}</h3><p>${t}</p>`;$('#line').append(d);io.observe(d)});
+
+let out=0;for(let i=0;i<5;i++){const c=document.createElement('button');c.className='candle';c.style.marginTop='35px';c.setAttribute('aria-label','Blow out candle');c.onclick=()=>{c.classList.add('out');c.disabled=true;if(++out==5){confetti();show($('#wish'))}};$('#candles').append(c)}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){confetti();o.disconnect()}},{threshold:.4}).observe($('#end'));
+</script></body></html>
